@@ -477,4 +477,31 @@ class EmailService
             $this->enviar($dados);
         }
     }
+
+    public function notificarPendencias($itensPendentes, $notificacao)
+    {
+        require_once '../includes/mailBody/mailNotificarPendencias.php';
+
+        $dados = mailNotificarPendencias(
+            $itensPendentes,
+            $notificacao->destinatario,
+            $notificacao->nome_destinatario
+        );
+
+        // A notificação será a referência do e-mail
+        $dados['idref'] = $notificacao->id;
+
+        return $this->enviar($dados);
+    }
+
+
+    // public function mailNotificarAvaliador($id_proj, $titulo, $protocolo, $tipo_exten, $emailAvaliador, $nomeAvaliador){
+    //     require_once '../includes/mailBody/mailNotificarAvaliador.php';
+
+    //     $dados = mailNotificarAvaliador($id_proj, $titulo, $protocolo, $tipo_exten, $emailAvaliador, $nomeAvaliador);
+
+    //     $this->enviar($dados);
+
+    // }
+
 }
